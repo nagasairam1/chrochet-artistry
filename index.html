@@ -1,0 +1,103 @@
+# Sunit Artistry: project brief for Claude Code
+ 
+You are building a real website for a friend's handmade crochet business. The owner is not a developer: she must be able to run it from an admin dashboard without touching code. Treat this as production work, not a demo.
+ 
+## How to work
+ 
+1. Read this whole brief, look at the project folder, then give me a short plan (stack, data model, pages, phases) and any questions. Wait for my approval before writing code.
+2. Save the "Hard rules" below into `CLAUDE.md` so they hold in every session.
+3. Build in the phases listed. After each one, run it, test it yourself, fix what fails, commit, and tell me what to check in the browser.
+4. Never say something works unless you ran it. If you could not test something, say so.
+5. When you need an account or key from me, give exact click-by-click steps. Keep secrets in `.env.local` and never commit them.
+ 
+## Hard rules
+ 
+- **Instagram is the only contact and ordering channel:** https://www.instagram.com/sunit_artistry1111/
+- No WhatsApp, phone, email, contact form, other social media, cart, checkout or payment of any kind.
+- Product photos are the originals in `incoming-photos/`. No stock or AI images. No recolouring, retouching or cropping. Show them with `object-fit: contain` so products and printed prices stay fully visible.
+- Never invent prices, descriptions, colours, availability, reviews or customer names. A missing price shows "DM for Price". Missing text stays empty and hidden.
+- A price printed on a photo and a price typed into the website are separate fields. If they disagree, tell me.
+- If you are unsure which product a photo shows, leave it unassigned and ask.
+- Every visible button must do something.
+ 
+## Why these matter
+ 
+Customers trust that what they see is what they will get. A cropped price, a wrong photo or a made-up detail turns into an argument in the DMs.
+ 
+## Brand
+ 
+- Name: Sunit Artistry. Tagline: "Made with Love, One Stitch at a Time."
+- Colours: cream #FFF8F0, beige #EADCCB, dusty rose #D9A5A5, sage #A8B5A0, chocolate #594438. Use chocolate for text so it stays readable.
+- Elegant serif headings, clean sans-serif body, soft corners, generous space, gentle motion (respect reduced-motion settings).
+- It should feel like a small handmade boutique, not a corporate template. Design for a phone first, since most visitors will arrive from Instagram.
+ 
+## Pages
+ 
+- **Home:** announcement bar "Handmade with Love | Custom Orders Welcome"; hero "Little Things, Handmade with Love." with "Discover beautiful handmade crochet creations crafted with care, creativity and a little bit of magic."; buttons "Explore Collection" and "DM Us on Instagram"; featured products, collections, craftsmanship, custom orders, gallery preview, reviews.
+- **Shop:** grid with name search and filters for category and availability. Each card: photo, name, short description, category, availability, price, "DM for Details & Orders".
+- **Collections:** browse by category.
+- **Product page:** image gallery, description, colours, customisation options, availability, price, related products, DM button.
+- **Custom Orders:** "Your Imagination, Our Handmade Creation." Text: "Have a special design in mind? DM us on Instagram and let's create something beautiful together." Cover custom colours, personalised gifts, occasions, bouquets, dolls and keychains. Button "DM for Custom Orders".
+- **About:** "Every Stitch Tells a Story." with this text:
+  "At Sunit Artistry, every crochet creation is thoughtfully handmade with patience, creativity and love. From adorable keychains to beautiful floral arrangements, our creations are designed to bring happiness to everyday moments.
+  Every piece is unique, carefully crafted and made to add a little handmade magic to your life."
+- **Gallery:** "Follow Our Handmade Journey", @sunit_artistry1111, managed from admin, button "Follow Us on Instagram". No fake Instagram posts.
+- **Reviews:** real reviews added in admin. Until there are any, show clearly labelled placeholders without names or stars.
+- Navigation: Home, Shop, Collections, Custom Orders, About, Instagram.
+ 
+## Starting catalogue
+ 
+Categories: Crochet Flowers, Dolls, Keychains, Accessories, Hair Accessories, Bouquets, Handmade Gifts, Custom Creations.
+ 
+Products: Crochet Daisy in a Pot; Doraemon Character Keychain; Crochet Scrunchie; Crochet Bear Doll; Bee & Panda Keychains; Little Duck Keychain; Mini Crochet Doll Keychains; Crochet Bunny Keychain; Crochet Rose Bouquet; Two-Tone Crochet Beanie; Crochet Hair Clip Pair.
+ 
+There may be more products in the photos. List them and ask me for names.
+ 
+## Photo catalogue rules
+ 
+- Import every file in `incoming-photos/`, including subfolders. Skip, overwrite, duplicate or replace none.
+- Group photos of the same product; each product can have many photos. I confirm the groups in `photo-map.csv` before import.
+- Flag exact duplicate files to me instead of deleting or importing them twice.
+- Unidentified photos go to an admin-only **Unassigned Images** section, where the owner can assign them to an existing or new product.
+- Support bulk upload and bulk assign, move, categorise and publish.
+- Keep originals in Supabase Storage so they survive refreshes and redeploys.
+- Use pagination or "Load more" in the shop, gallery and admin.
+- No fixed cap in the app on products or photos. Tell me the hosting plan's storage limits.
+- After import, report the counts: files found, assigned, unassigned, duplicates. They must add up.
+- Give me a catalogue table: Product | Original photo(s) | Price (as printed, otherwise "DM for Price").
+ 
+## Admin dashboard
+ 
+- Single owner login. No public sign-up.
+- Products: add, edit, delete (with confirmation), reorder, publish or unpublish, feature, colours and variants, multiple photos, choose the main photo.
+- Availability: Available, Made to Order, Temporarily Unavailable, Sold Out.
+- Categories, gallery, reviews: add, edit, remove, reorder.
+- Settings: homepage text, brand description, announcement, footer, Instagram URL.
+- **Bulk photo upload:** select many photos at once, see thumbnails, assign them to products. Unassigned photos never appear publicly.
+- Must be comfortable to use on a phone.
+ 
+## Technical
+ 
+- Next.js (App Router), TypeScript, Tailwind, Supabase (database, auth, storage), deployed on Vercel.
+- Enforce admin permissions in the database with Row Level Security, not only by hiding pages.
+- Keep original files untouched; serve resized copies for speed.
+- Admin changes appear on the live site without redeploying.
+- SEO titles and descriptions, alt text, keyboard accessibility, loading, empty and error states.
+ 
+## Phases
+ 
+1. Project setup, database, security rules.
+2. Photo import: read `incoming-photos/`, produce `photo-map.csv` (file, proposed product, printed price if readable, confidence). **Stop for my confirmation before importing.**
+3. Public pages and catalogue.
+4. Admin dashboard.
+5. Testing and deployment, plus a one-page owner guide in simple English.
+ 
+## Done means
+ 
+- You have shown that a logged-out visitor cannot change any data.
+- Add, edit, delete and photo upload work and survive a refresh.
+- Search, filters and every product page work on phone and desktop.
+- Every order button opens the Instagram profile.
+- A search of the code and pages finds no WhatsApp, phone, email, form (other than admin), cart or payment.
+- Every published photo matches my confirmed `photo-map.csv`.
+ 
